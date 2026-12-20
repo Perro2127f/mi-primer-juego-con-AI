@@ -1,0 +1,14 @@
+{
+  "database": { "rules": "database.rules.json" },
+  "functions": {
+    "source": "functions",
+    "predeploy": ["npm --prefix functions run check", "npm --prefix functions run build"]
+  },
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 9099 },
+    "database": { "host": "127.0.0.1", "port": 9000 },
+    "functions": { "host": "127.0.0.1", "port": 5001 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

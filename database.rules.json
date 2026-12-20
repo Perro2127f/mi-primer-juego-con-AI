@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "matches": {
+      "$id": {
+        ".read": "auth != null && (data.child('first').val() === auth.uid || data.child('second').val() === auth.uid)"
+      }
+    },
+    "queue": {
+      "entries": {
+        "$uid": { ".read": "auth != null && auth.uid === $uid" }
+      }
+    },
+    "ladder": {
+      "players": {
+        "$uid": { ".read": "auth != null && auth.uid === $uid" }
+      }
+    }
+  }
+}
